@@ -24,8 +24,11 @@ Anther example. Given the following files in a directory, let's see how lss rend
     >>lss
     foo.%03d.jpg 1-3,5,7-8
 
-There are some ground rules to make this easier:
+For those of you unfamiliar with the domain, there are a number of programs which can read this form, which is a real bonus. Among them is RV, an industry standard playback application which a lot of folks use.
+
+There are some ground rules to make our job a bit easier:
 
 * Frame sequences are separate from the preceding characters by a period. 
 * File names never start with a number
-* Padded numbers are greedy. 
+* A directory may consist of files which are both padded and unpadded. However, padded numbers are greedy.  
+    * This means that foo.9 foo.09 foo.10 will result in foo.%d 9 and foo.%02d 9-10 
