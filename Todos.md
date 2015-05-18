@@ -19,3 +19,19 @@ I wrote them before understanding godoc. I wish that I had read up first, as the
 ## DirItem seems rather clumsy
 
 I should have a DirRangeItem and a DirItem and create interfaces DirItemRangInter and DirItemInter. I think that this would be a useful refactoring in terms of learning Go better.
+
+## Sorting Issue
+
+I need to reintegrate the unsorted and sorted lists such that they are sorted in natural order, before presenting them. I am thinking about creating a new type:
+
+    type RangePair struct {
+         Name string  // eg foo.%04d.exr
+         Range string // eg 1-3,5
+         Spacing *int // the padding between name and range
+    }
+
+    func (rp RangePair) String() {
+        return rp.Name + strings.Repeat(" ",rp.Spacing) + rp.Range
+    }
+
+    
