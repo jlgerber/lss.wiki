@@ -28,7 +28,7 @@ For those of you unfamiliar with the domain, there are a number of programs whic
 
 There are some ground rules to make our job a bit easier:
 
-* Frame sequences are separate from the preceding characters by a period. 
+* Frame numbers are separated from the preceding characters in a filename by a period. So foo.1 is the first frame of foo.%d but foo_1 is, well, version 1 of foo perhaps. ( I am going to change this in a future version ) 
 * File names never start with a number
 * A directory may consist of files which are both padded and unpadded. However, padded numbers are greedy.  
     * This means that foo.9 foo.09 foo.10 will result in foo.%d 9 and foo.%02d 9-10 
